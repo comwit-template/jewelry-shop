@@ -5,15 +5,16 @@ import type { ProductView } from "@/lib/commerce";
 import { Skeleton } from "@/lib/components/ui/skeleton";
 
 /**
- * 상품 카드 최소 골격(목록·홈 공용). 파생 프로젝트가 브랜드에 맞게 고친다.
+ * 상품 카드(목록·홈 공용). 배경이 투명한 상품 사진을 종이 위에 그대로 놓고, PC 에서 가리키면 둘째 사진(착용)이 나온다.
  * 정식 상세 주소로 가는 평범한 `<Link>` 다 — 클릭 액션이 없다. 상세는 detail 모델의 `seed` 가 list 캐시에서 이 항목을 찾아
  * 바로 그린다(state.ai.md → Detail seed).
  */
 export function ProductCard({ product }: { product: ProductView }) {
-  const image = product.images[0];
+  const [image, worn] = product.images;
+  const soldOut = !product.skus.some((sku) => sku.active && sku.available > 0);
   return (
-    <Link href={`/products/${product.id}`} className="block">
-      <div className="aspect-[3/4] w-full overflow-hidden rounded-card bg-muted">
+    <Link href={`/products/${product.id}`} className="shop-card">
+      <span className="shop-card-photo">
         {image ? (
           <img
             src={image.thumb ?? image.url}
@@ -22,12 +23,23 @@ export function ProductCard({ product }: { product: ProductView }) {
             alt=""
             loading="lazy"
             decoding="async"
-            className="size-full object-cover"
           />
         ) : null}
-      </div>
-      <p className="mt-3 line-clamp-2 text-body">{product.name}</p>
-      <p className="mt-1 text-label">{product.priceLabel}</p>
+        {worn ? (
+          <img
+            src={worn.thumb ?? worn.url}
+            width={worn.width}
+            height={worn.height}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        ) : null}
+      </span>
+      <span className="shop-card-name">{product.name}</span>
+      <span className="shop-card-price">
+        {soldOut ? "품절" : product.priceLabel}
+      </span>
     </Link>
   );
 }
@@ -36,9 +48,9 @@ export function ProductCard({ product }: { product: ProductView }) {
 export function ProductCardBones() {
   return (
     <div aria-hidden>
-      <Skeleton className="aspect-[3/4] w-full rounded-card" />
-      <Skeleton className="mt-3 h-5 w-3/4" />
-      <Skeleton className="mt-1 h-5 w-16" />
+      <Skeleton className="aspect-[4/5] w-full" />
+      <Skeleton className="mx-auto mt-3 h-4 w-1/2" />
+      <Skeleton className="mx-auto mt-2 h-4 w-1/3" />
     </div>
   );
 }

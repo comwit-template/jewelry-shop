@@ -148,6 +148,9 @@ export async function save(input: ProductInput, actorId: string) {
     await ensureUploaded(tx, [
       ...input.images,
       ...input.detail.scenes.map((scene) => scene.image),
+      ...[input.detail.wear?.chain, input.detail.wear?.piece].filter(
+        (image) => image !== undefined,
+      ),
     ]);
     const data = {
       name: input.name,

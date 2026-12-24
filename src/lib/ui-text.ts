@@ -206,10 +206,14 @@ export const storefrontText = {
   banners: "스토어 배너",
   previousBanner: "이전 배너",
   nextBanner: "다음 배너",
+  pauseBanner: "배너 멈추기",
+  playBanner: "배너 넘기기",
   pages: {
     home: "홈",
     products: "상품 목록",
     "product-detail": "상품 상세",
+    layer: "겹쳐 보기",
+    gift: "선물 포장",
     cart: "장바구니",
     checkout: "주문서",
     "checkout-result": "주문 결과",
@@ -221,4 +225,16 @@ export const storefrontText = {
   },
   empty: "표시할 상품이 없습니다.",
   newArrivals: "새 상품",
+  layer: {
+    open: "겹쳐 보기",
+    empty: "겹쳐 볼 상품을 준비하고 있어요.",
+    parts: { neck: "목", hand: "손", ear: "귀" },
+    fingers: {
+      ring: "넷째 손가락",
+      middle: "가운뎃손가락",
+      index: "집게손가락",
+      pinky: "새끼손가락",
+    },
+  },
+  gift: { empty: "선물 포장을 준비하고 있어요." },
 } as const;

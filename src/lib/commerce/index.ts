@@ -218,5 +218,7 @@ export {
   emptyProductDetail,
   productDetailSchema,
   type ProductDetail,
+  type Wear,
+  type WearPlace,
 } from "./product-detail";
 export type * from "./types";

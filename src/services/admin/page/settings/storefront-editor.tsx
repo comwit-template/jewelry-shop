@@ -9,12 +9,56 @@ import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
 import { Checkbox } from "@/lib/components/ui/checkbox";
 import { Alert } from "@/lib/components/ui/alert";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/lib/components/ui/select";
 import { Pager } from "@/lib/components/ui/pager";
 import {
   AdminPage,
   AdminSection,
   ImageField,
 } from "@/services/admin/_components";
+import { FittingEditor } from "./fitting-editor";
+
+/** 장바구니와 선물 포장 화면에 나올 상품. */
+function WrapPicker({
+  value,
+  onChange,
+}: {
+  value?: string;
+  onChange(value?: string): void;
+}) {
+  const products = useAdminCatalog((s) =>
+    s.list.load({
+      filter: { search: "", status: "" },
+      pageable: { page: 1, limit: 100 },
+    }),
+  ).data.items;
+  return (
+    <TextField label="선물 포장 상품">
+      <Select
+        value={value ?? "none"}
+        onValueChange={(next) => onChange(next === "none" ? undefined : next)}
+      >
+        <SelectTrigger className="w-full" aria-label="선물 포장 상품">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="none">쓰지 않음</SelectItem>
+          {products.map((product) => (
+            <SelectItem key={product.id} value={product.id}>
+              {product.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </TextField>
+  );
+}
 
 export function StorefrontEditor() {
   const state = useStorefront((s) => ({
@@ -98,7 +142,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
         <fieldset disabled={settings.busy || media.busy} className="space-y-6">
           <ImageField
             label="배너 이미지 추가"
-            helperText="최대 12장. 업로드 후 설명·연결 주소를 입력하고 노출을 켜주세요."
+            helperText="세로 2:3 사진, 최대 12장. 업로드 후 설명·연결 주소를 입력하고 노출을 켜주세요."
             disabled={draft.banners.length >= 12}
             onImage={(image) =>
               setDraft((old) => ({
@@ -121,6 +165,33 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 height={banner.image.height}
                 alt={banner.alt}
                 className="max-h-48 w-full object-contain"
+              />
+              {banner.mobileImage && (
+                <div className="flex items-end gap-3">
+                  <img
+                    src={banner.mobileImage.thumb ?? banner.mobileImage.url}
+                    width={banner.mobileImage.width}
+                    height={banner.mobileImage.height}
+                    alt={`배너 ${index + 1} 휴대폰 사진`}
+                    className="h-28 w-auto"
+                  />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() =>
+                      updateBanner(index, { mobileImage: undefined })
+                    }
+                  >
+                    사진 제거
+                  </Button>
+                </div>
+              )}
+              <ImageField
+                label={
+                  banner.mobileImage ? "휴대폰 사진 바꾸기" : "휴대폰 사진"
+                }
+                helperText="가로 5:4 사진. 비우면 위의 세로 사진을 잘라 씁니다."
+                onImage={(mobileImage) => updateBanner(index, { mobileImage })}
               />
               <TextField label={`배너 ${index + 1} 설명`} required>
                 <Input
@@ -248,7 +319,9 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => updateCollection(index, { image: undefined })}
+                    onClick={() =>
+                      updateCollection(index, { image: undefined })
+                    }
                   >
                     사진 제거
                   </Button>
@@ -300,9 +373,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() =>
-                    updateCollection(index, { productIds: [] })
-                  }
+                  onClick={() => updateCollection(index, { productIds: [] })}
                 >
                   선택 초기화
                 </Button>
@@ -368,6 +439,17 @@ function Editor({ initial }: { initial: StorefrontInput }) {
               />
             </section>
           )}
+          <h3 className="text-title-md">겹쳐 보기 사진</h3>
+          <FittingEditor
+            photos={draft.fitting ?? []}
+            onChange={(fitting) => setDraft((old) => ({ ...old, fitting }))}
+          />
+          <WrapPicker
+            value={draft.wrapProductId}
+            onChange={(wrapProductId) =>
+              setDraft((old) => ({ ...old, wrapProductId }))
+            }
+          />
           <Button onClick={() => void settings.actions.save(draft)}>
             홈 콘텐츠 저장
           </Button>

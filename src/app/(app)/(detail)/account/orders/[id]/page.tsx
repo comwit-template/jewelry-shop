@@ -10,7 +10,7 @@ type Params = Promise<{ id: string }>;
 // fallback 은 null 이 아니라 화면과 같은 모양의 뼈대다(레이아웃 시프트 없음).
 export default function Page({ params }: { params: Params }) {
   return (
-    <DetailScreen fallback="/account">
+    <DetailScreen fallback="/account/orders" title="주문 상세">
       <Suspense fallback={<OrderDetailSkeleton />}>
         <OrderDetailRoute params={params} />
       </Suspense>

@@ -16,6 +16,16 @@ import {
   presentProduct,
 } from "@/server/commerce";
 import { config } from "@/server/config";
+/** 지웠거나 숨긴 상품은 홈에서도 빠진다. */
+async function findProduct(id: string) {
+  try {
+    return presentProduct(await catalogRepository.findById(id, true));
+  } catch (error) {
+    if (error instanceof CommerceError && error.code === "NOT_FOUND")
+      return null;
+    throw error;
+  }
+}
 async function _find(): Promise<StorefrontView> {
   return commerceAction(async () => {
     const raw = await storefrontRepository.find();
@@ -27,22 +37,7 @@ async function _find(): Promise<StorefrontView> {
         title: section.title,
         image: section.image,
         products: (
-          await Promise.all(
-            [...new Set(section.productIds)].map(async (id) => {
-              try {
-                return presentProduct(
-                  await catalogRepository.findById(id, true),
-                );
-              } catch (error) {
-                if (
-                  error instanceof CommerceError &&
-                  error.code === "NOT_FOUND"
-                )
-                  return null;
-                throw error;
-              }
-            }),
-          )
+          await Promise.all([...new Set(section.productIds)].map(findProduct))
         ).filter((product) => product !== null),
       })),
     );
@@ -53,6 +48,10 @@ async function _find(): Promise<StorefrontView> {
       categories: (await catalogRepository.findCategories()).map(
         presentCategory,
       ),
+      fitting: content.fitting ?? [],
+      wrap: content.wrapProductId
+        ? await findProduct(content.wrapProductId)
+        : null,
     };
   });
 }

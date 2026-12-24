@@ -15,9 +15,11 @@ export function samplePhotos(): Record<string, string> {
     ...products.flatMap(({ images, detail }) => [
       ...images,
       ...detail.scenes.map((scene) => scene.image),
+      ...[detail.wear?.chain, detail.wear?.piece].flatMap((i) => i ?? []),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap((b) => [b.image, b.mobileImage ?? []].flat()),
+    ...home.fitting.map((photo) => photo.image),
     ...home.collections.flatMap((section) => section.image ?? []),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
@@ -72,6 +74,19 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
               ...scene,
               image: uploaded(scene.image),
             })),
+            ...(detail.wear
+              ? {
+                  wear: {
+                    ...detail.wear,
+                    ...(detail.wear.chain
+                      ? { chain: uploaded(detail.wear.chain) }
+                      : {}),
+                    ...(detail.wear.piece
+                      ? { piece: uploaded(detail.wear.piece) }
+                      : {}),
+                  },
+                }
+              : {}),
             swatches: detail.swatches.map(({ image, ...swatch }) => ({
               ...swatch,
               ...(image ? { image: photos[image].url } : {}),
@@ -114,6 +129,9 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
+        ...(banner.mobileImage
+          ? { mobileImage: uploaded(banner.mobileImage) }
+          : {}),
         // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
         href: banner.href
           .replace(
@@ -130,6 +148,11 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
         ...(image ? { image: uploaded(image) } : {}),
         productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
       })),
+      fitting: home.fitting.map((photo) => ({
+        ...photo,
+        image: uploaded(photo.image),
+      })),
+      wrapProductId: home.wrap ? productIds.get(home.wrap.slug) : undefined,
     });
   return { added, homeKept };
 }

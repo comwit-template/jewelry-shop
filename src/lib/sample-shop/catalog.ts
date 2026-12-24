@@ -15,16 +15,18 @@ import {
   banners,
   categories as groups,
   detailNotice,
+  fitting,
   items,
   pictureSizes,
   sections,
+  wrapItem,
   type SampleItem,
 } from "./items";
 
 const STOCK = 20;
 const address = (file: string) => `/sample/${file}`;
 function picture(file: string): ImageAsset {
-  const [width, height] = pictureSizes[file] ?? [1000, 1000];
+  const [width, height] = pictureSizes[file] ?? [1000, 1250];
   return { url: address(file), width, height };
 }
 
@@ -44,6 +46,7 @@ const combine = (options: SampleItem["options"] = []) =>
   );
 
 const products: ProductView[] = items.map((item) => {
+  const { wear } = item;
   const skus = combine(item.options).map((options, index) => {
     const key = options.map((option) => option.value).join("/");
     const available = item.soldOut?.includes(key) ? 0 : STOCK;
@@ -80,6 +83,17 @@ const products: ProductView[] = items.map((item) => {
       })),
       facts: (item.facts ?? []).map(([name, value]) => ({ name, value })),
       table: item.table ?? { title: "", columns: [], rows: [] },
+      ...(wear
+        ? {
+            wear: {
+              place: wear.place,
+              thickness: wear.thickness ?? 1.5,
+              width: wear.width ?? 8,
+              ...(wear.chain ? { chain: picture(wear.chain) } : {}),
+              ...(wear.piece ? { piece: picture(wear.piece) } : {}),
+            },
+          }
+        : {}),
       notice: detailNotice,
     },
     skus,
@@ -92,17 +106,14 @@ const productById = new Map(products.map((product) => [product.id, product]));
 const home: StorefrontView = {
   name: shopInfo.name,
   categories,
-  banners: banners.map(({ image, title, text, color, category, product }) => ({
+  banners: banners.map(({ image, mobileImage, title, text, color, href }) => ({
     image: picture(image),
+    mobileImage: picture(mobileImage),
     alt: title,
     title,
     text,
     color,
-    href: category
-      ? `/products?category=${category}`
-      : product
-        ? `/products/${product}`
-        : "/products",
+    href,
     enabled: true,
   })),
   collections: sections.map(({ title, image, items }) => ({
@@ -110,6 +121,8 @@ const home: StorefrontView = {
     ...(image ? { image: picture(image) } : {}),
     products: items.flatMap((id) => productById.get(id) ?? []),
   })),
+  fitting: fitting.map((photo) => ({ ...photo, image: picture(photo.image) })),
+  wrap: productById.get(wrapItem) ?? null,
 };
 
 /** 화면, 테스트, 스토리, `pnpm seed:catalog` 가 함께 쓰는 견본 내용. */

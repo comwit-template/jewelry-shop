@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { PaymentWidget } from "@/lib/payment-widget";
 import { useRef, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
 import { useCheckout, type WidgetSession } from "@/services/app/state/checkout";
@@ -31,6 +32,8 @@ export function CheckoutSection() {
   const request = useRef({ payload: "", key: "" });
   const [place, setPlace] = useState({ postalCode: "", address: "" });
   const detailInput = useRef<HTMLInputElement>(null);
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
   if (!member)
     return (
       <div className="mx-auto max-w-lg py-16">
@@ -51,8 +54,8 @@ export function CheckoutSection() {
       </div>
     );
   return (
-    <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
-      <h1 className="text-display-sm">주문서</h1>
+    <section className="shop-checkout">
+      <h1 className="shop-page-title">주문서</h1>
       <OrderLines items={items} shippingFee={shipping} />
       {widget.isLoading ? (
         <p>결제 설정을 확인하고 있습니다.</p>

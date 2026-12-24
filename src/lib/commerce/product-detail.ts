@@ -3,6 +3,27 @@ import { imageSchema } from "./image";
 
 const cell = z.string().trim().max(40);
 
+/** 걸치는 자리. 겹쳐 보기 사진에 표시한 점과 이름이 같다. */
+export const wearPlaces = ["neck", "wrist", "finger", "lobe", "rim"] as const;
+export type WearPlace = (typeof wearPlaces)[number];
+
+/**
+ * 겹쳐 보기 사진 위에 얹는 모습. 배경이 투명한 사진을 쓴다.
+ * 줄은 길이를 옵션 값(예: 45cm)에서 읽어 실제 비율로 늘어뜨린다.
+ */
+const wearSchema = z.object({
+  place: z.enum(wearPlaces),
+  /** 곧게 편 줄. 좌우 끝까지 이어진 가로 사진이다. */
+  chain: imageSchema.optional(),
+  /** 줄 굵기(mm). */
+  thickness: z.number().min(0.5).max(20).default(1.5),
+  /** 펜던트, 귀걸이처럼 한 덩어리로 얹는 조각. 반지와 뱅글은 손가락과 손목 폭에 맞춰 놓는다. */
+  piece: imageSchema.optional(),
+  /** 조각의 가로 길이(mm). */
+  width: z.number().min(1).max(80).default(8),
+});
+export type Wear = z.infer<typeof wearSchema>;
+
 /**
  * 상품 상세페이지의 본문. 상품마다 `products.detail` 에 JSON 으로 저장하고 관리자에서 고친다.
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
@@ -51,6 +72,8 @@ export const productDetailSchema = z.object({
       rows: z.array(z.array(cell).max(8)).max(20).default([]),
     })
     .default({ title: "", columns: [], rows: [] }),
+  /** 비우면 겹쳐 보기에 나오지 않는다. */
+  wear: wearSchema.optional(),
   /** 맨 아래에 작게 나오는 안내. */
   notice: z.string().trim().max(300).default(""),
 });

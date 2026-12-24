@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 한 줄, 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. 글자는 NAME 에서 고친다. -->
+<meta charset="utf-8" />
+<link
+  rel="stylesheet"
+  href="../../node_modules/@fontsource/julius-sans-one/index.css"
+/>
+<style>
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #fbfbfa;
+    color: #141416;
+  }
+  img {
+    position: absolute;
+    right: 0;
+    width: 640px;
+    height: 630px;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 560px;
+    height: 630px;
+  }
+  span {
+    position: absolute;
+    transform: translateX(-50%);
+    font: 52px "Julius Sans One";
+  }
+  p {
+    position: absolute;
+    left: 56px;
+    bottom: 48px;
+    margin: 0;
+    font: 400 26px/1.5 Pretendard, "Apple SD Gothic Neo", sans-serif;
+    letter-spacing: -0.02em;
+  }
+</style>
+<img src="../../public/sample/banner-1-m.webp" alt="" />
+<canvas width="1120" height="1260"></canvas>
+<p>겹쳐 보고 고르는<br />실버 주얼리</p>
+<script>
+  const NAME = "CORDE";
+  const [W, TOP, SAG, THICK] = [560, 60, 90, 9];
+  const y = (t) => TOP + SAG * 4 * t * (1 - t);
+  [...NAME].forEach((letter, i) => {
+    const t = (i + 0.5) / NAME.length;
+    const el = document.createElement("span");
+    el.textContent = letter;
+    el.style.left = t * W + "px";
+    el.style.top = y(t) + 14 + "px";
+    document.body.append(el);
+  });
+  const strip = new Image();
+  strip.src = "../../public/brand/chain.webp";
+  strip.onload = () => {
+    const ctx = document.querySelector("canvas").getContext("2d");
+    ctx.scale(2, 2);
+    ctx.shadowColor = "rgba(20,20,22,.18)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 5;
+    const scale = THICK / strip.naturalHeight;
+    let run = 0;
+    for (let x = -4; x < W + 4; x += 1) {
+      const slope = Math.atan2(y((x + 1) / W) - y(x / W), 1);
+      ctx.save();
+      ctx.translate(x, y(x / W));
+      ctx.rotate(slope);
+      ctx.drawImage(strip, run % (strip.naturalWidth - 60), 0, 2.2 / scale, strip.naturalHeight, 0, -THICK / 2, 2.2, THICK);
+      ctx.restore();
+      run += 1 / Math.cos(slope) / scale;
+    }
+  };
+</script>

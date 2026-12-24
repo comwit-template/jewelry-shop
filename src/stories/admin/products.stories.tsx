@@ -31,7 +31,9 @@ export const DetailPage: Story = {
   name: "상세페이지 고치기",
   parameters: { apiMock: { data: sampleStore } },
   play: async ({ canvasElement }) => {
-    const [sample] = sampleStore.products;
+    const sample = sampleStore.products.find(
+      ({ detail }) => detail.scenes.length === 1,
+    )!;
     await userEvent.click(
       await within(canvasElement).findByRole("button", {
         name: `${sample.name} 수정`,

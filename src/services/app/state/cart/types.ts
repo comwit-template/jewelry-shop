@@ -8,6 +8,8 @@ export type CartState = {
 };
 export type CartActions = {
   add(skuId: string, quantity: number): Promise<boolean>;
+  /** 여러 상품을 한 개씩 한 번에 담는다. */
+  addAll(skuIds: string[]): Promise<boolean>;
   setQuantity(skuId: string, quantity: number): Promise<void>;
   refresh(): Promise<void>;
 };

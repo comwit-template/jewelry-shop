@@ -40,24 +40,45 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   message below (`src/lib/setup-prompt.ts`). Keep the three copies identical.
 - **Tell a new owner where they are.** When a conversation starts without a clear task,
   or after the first request is done, say once in two short sentences that the shop is
-  running on samples with no database or photo storage yet, and give this message to copy:
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
 
-  > 지금은 견본으로 열려 있는 쇼핑몰이야. 데이터베이스와 사진 저장소를 연결하고,
-  > 견본 상품과 상세페이지, 홈 배너와 진열을 관리자로 그대로 옮겨 줘.
-  > 관리자 계정과 가게 정보는 나한테 물어보고, 다 되면 실제 상점으로 바꿔서 배포해 줘.
+  > 이 사이트를 우리 브랜드에 맞게 바꿔 줘.
+  >
+  > 브랜드 이름:
+  > 파는 상품과 가격:
+  > 소재와 도금:
+  > 반지 호수와 줄 길이:
+  > 선물 포장과 각인 여부:
+  > 배송비, 출고일, 사업자 정보:
+  > 고객센터 연락처:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 상품을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SHOP_MODE=live`.
-- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit products in the
-  admin, start selling or take orders all mean the whole `open-shop` skill: connect both,
-  copy this sample with `pnpm seed:catalog`, prepare the admin, switch and publish.
+- That message, filled in or not, means the whole `open-shop` skill: check what was given,
+  ask for the blanks once, fit the shop to the brand, connect both resources, copy the
+  shop with `pnpm seed:catalog`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to edit products in the admin, start
+  selling or take orders mean the same skill from its connect step, with the sample as it is.
 - Never add a second sample path or connect sample orders to payment.
 
-## First shop request
+## Layering (겹쳐 보기)
 
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, shapes the sample shop and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
+- `/layer` draws products over a photo of a neck, a hand or an ear. Product side:
+  `products.detail.wear` (place, chain strip, thickness, piece, width). Photo side:
+  `storefront.fitting` (photo, real width in cm, marked spots). Both are JSON in existing
+  columns, edited in the admin (`wear-editor.tsx`, `fitting-editor.tsx`) and copied by the seed.
+- Geometry lives in `src/lib/fitting/`: `drape.ts` hangs a chain of a given length between
+  two points, `wear.ts` turns centimetres into pixels. A length comes from the option value
+  (`45cm`), so 40, 45 and 50cm keep their real ratio. Keep it that way: never place a
+  chain by eye. `tests/fitting.test.ts` checks the ratio.
+- Draw it only with `FittingPhoto`, used by `/layer`, the home strip and the product page.
+- Chain strips and pieces need a transparent background; the first photo of every product too.
+- Never write that silver does not tarnish or cause allergies. Purity (925) and plating are
+  sample values until the owner confirms them.
+- Gift wrapping is an ordinary product (`storefront.wrapProductId`); `/gift` and the cart show it.
 
 ## Development Flow
 

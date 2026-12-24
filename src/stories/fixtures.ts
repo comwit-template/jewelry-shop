@@ -175,6 +175,8 @@ export const sampleStore = {
       ...section,
       productIds: products.map((item) => item.id),
     })),
+    fitting: sampleData.home.fitting,
+    wrapProductId: sampleData.home.wrap?.id,
   },
   cart: {},
 };

@@ -51,8 +51,8 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
       )}
       {facts.length > 0 && (
         <section>
-          <h2>상품 정보</h2>
-          <dl>
+          <h2>소재와 크기</h2>
+          <dl className="shop-facts">
             {facts.map(({ name, value }, index) => (
               <div key={index}>
                 <dt>{name}</dt>
@@ -62,7 +62,7 @@ export function Story({ detail }: { detail: ProductView["detail"] }) {
           </dl>
         </section>
       )}
-      {notice && <p className="text-caption">{notice}</p>}
+      {notice && <p className="shop-notice">{notice}</p>}
     </div>
   );
 }

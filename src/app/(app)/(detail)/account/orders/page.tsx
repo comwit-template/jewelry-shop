@@ -3,7 +3,7 @@ import Orders from "@/services/app/page/orders";
 
 export default function Page() {
   return (
-    <DetailScreen fallback="/account">
+    <DetailScreen fallback="/account" title="주문 내역">
       <Orders />
     </DetailScreen>
   );

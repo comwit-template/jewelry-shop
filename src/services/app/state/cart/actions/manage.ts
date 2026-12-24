@@ -7,14 +7,22 @@ export const manageActions = action<CartActions>(({ state }) => {
   class CartActions {
     private model = state(cart);
     async add(skuId: string, quantity: number) {
+      return this.put([[skuId, quantity]]);
+    }
+    async addAll(skuIds: string[]) {
+      return this.put(skuIds.map((id) => [id, 1]));
+    }
+    private async put(lines: [skuId: string, quantity: number][]) {
       if (this.model.isSaving) return false;
       this.model.isSaving = true;
       this.model.error = null;
       try {
         const current = await api.find();
-        const previous =
-          current.items.find((item) => item.skuId === skuId)?.quantity ?? 0;
-        await api.setQuantity(skuId, previous + quantity);
+        for (const [skuId, quantity] of lines) {
+          const previous =
+            current.items.find((item) => item.skuId === skuId)?.quantity ?? 0;
+          await api.setQuantity(skuId, previous + quantity);
+        }
         await this.refresh();
         return true;
       } catch (error) {

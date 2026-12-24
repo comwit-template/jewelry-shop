@@ -16,5 +16,8 @@ export const storefront = {
         ),
       }))
       .filter((section) => section.products.length > 0),
+    fitting: db.storefront.fitting ?? [],
+    wrap:
+      db.products.find(({ id }) => id === db.storefront.wrapProductId) ?? null,
   })),
 } satisfies StorefrontAPI;
