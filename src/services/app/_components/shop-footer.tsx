@@ -3,6 +3,13 @@ import { sampleShop } from "@/lib/shop-mode";
 
 /** 가게 정보. 내용은 `src/lib/shop-info.ts` 에서 고친다. */
 export function ShopFooter() {
+  if (sampleShop)
+    return (
+      <footer className="shop-footer">
+        <strong>{shopInfo.name}</strong>
+        <p>실제 주문 접수와 결제, 배송은 없습니다.</p>
+      </footer>
+    );
   return (
     <footer className="shop-footer">
       <strong>{shopInfo.name}</strong>
@@ -24,7 +31,6 @@ export function ShopFooter() {
         <br />
         {shopInfo.address}
       </p>
-      {sampleShop && <p>견본 상점이에요. 실제로 주문되거나 결제되지 않아요.</p>}
     </footer>
   );
 }

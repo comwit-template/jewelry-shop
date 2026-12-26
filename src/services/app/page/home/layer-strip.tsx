@@ -33,7 +33,11 @@ export function LayerStrip({ home }: { home: StorefrontView }) {
         layers={layers}
         label={`겹쳐 건 모습: ${layers.map(({ product }) => product.name).join(", ")}`}
       >
-        <div className="shop-wear-lengths" role="group" aria-label="줄 길이">
+        <div
+          className="shop-wear-lengths"
+          role="group"
+          aria-label="길이 미리보기"
+        >
           {skus.map((sku) => (
             <Button
               variant="plain"
@@ -51,7 +55,11 @@ export function LayerStrip({ home }: { home: StorefrontView }) {
       </FittingPhoto>
       <div>
         <h2>Layer</h2>
-        <p>사진 위에 얹어 길이와 굵기를 맞춰 보세요.</p>
+        <p>
+          {layers.length > 1
+            ? "목걸이 길이를 바꿔 가며 두 줄 사이의 간격을 비교해 보세요."
+            : "목걸이가 어디까지 내려오는지 착용 사진으로 확인해 보세요."}
+        </p>
         <Button asChild variant="link" size="none" className="shop-textlink">
           <Link href="/layer">{text.layer.open}</Link>
         </Button>

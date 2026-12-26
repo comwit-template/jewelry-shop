@@ -52,7 +52,7 @@ function CartItems({ userId }: { userId: string }) {
       {state.error && <Alert tone="destructive">{state.error}</Alert>}
       {cart.items.length === 0 ? (
         <div className="shop-empty">
-          <p>장바구니가 비어 있어요.</p>
+          <p>장바구니가 비어 있습니다.</p>
           <Button asChild size="lg">
             <Link href="/products">상품 둘러보기</Link>
           </Button>
@@ -138,11 +138,11 @@ function CartItems({ userId }: { userId: string }) {
             </dl>
             {state.busy || cart.items.some((item) => !item.purchasable) ? (
               <Button disabled size="lg">
-                주문하기
+                주문서 보기
               </Button>
             ) : (
               <Button asChild size="lg">
-                <Link href="/checkout">주문하기</Link>
+                <Link href="/checkout">주문서 보기</Link>
               </Button>
             )}
           </div>

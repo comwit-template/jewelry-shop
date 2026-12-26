@@ -86,8 +86,8 @@ const sizes: Option[] = [
 ];
 const wrists: Option[] = [{ name: "길이", values: ["16cm", "18cm"] }];
 const lengthTable = {
-  title: "길이 안내",
-  columns: ["길이", "닿는 자리"],
+  title: "목걸이 길이별 착용 위치",
+  columns: ["길이", "대략적인 위치"],
   rows: [
     ["40cm", "쇄골"],
     ["45cm", "쇄골 아래"],
@@ -95,7 +95,7 @@ const lengthTable = {
   ],
 };
 const sizeTable = {
-  title: "호수 안내",
+  title: "반지 호수표",
   columns: ["호수", "안쪽 둘레", "안쪽 지름"],
   rows: [
     ["9호", "50mm", "15.9mm"],
@@ -108,8 +108,8 @@ const sizeTable = {
 const silver = (
   ...rest: [name: string, value: string][]
 ): [name: string, value: string][] => [
-  ["소재", "은 925 (견본값)"],
-  ["표면", "로듐 도금 (견본값)"],
+  ["소재", "은 925"],
+  ["표면", "로듐 도금"],
   ...rest,
 ];
 
@@ -120,14 +120,14 @@ export const items: SampleItem[] = [
     category: "necklace",
     price: 39000,
     description:
-      "가는 타원 고리만 이은 체인이에요. 한 줄로도, 겹치는 첫 줄로도 걸어요.",
+      "폭 1.3mm의 가는 타원 체인입니다. 펜던트 목걸이와 겹칠 때는 Line을 한 단계 짧게 골라 보세요.",
     images: photos("line-necklace"),
     options: lengths,
     scenes: [
       {
         image: "look-layer.webp",
-        title: "길이가 다른 세 줄",
-        text: "가장 짧은 Line 아래로 Bead와 Clip을 걸었어요.",
+        title: "Line · Bead · Clip",
+        text: "가는 Line을 가장 짧게, 볼 체인과 굵은 고리 체인을 그 아래에 맞췄습니다.",
       },
     ],
     facts: silver(["줄 굵기", "1.3mm"], ["잠금", "랍스터 고리"]),
@@ -140,7 +140,7 @@ export const items: SampleItem[] = [
     category: "earring",
     price: 46000,
     description:
-      "작은 볼 아래로 가는 줄이 곧게 떨어져요. 고개를 돌리면 끝의 막대가 따라 움직여요.",
+      "작은 볼에서 막대 끝까지 57mm입니다. 가는 체인을 따라 막대가 가볍게 흔들립니다.",
     images: photos("thread-earring"),
     facts: silver(["전체 길이", "57mm"], ["구성", "한 쌍"]),
     wear: { place: "lobe", piece: "fit/thread.webp", width: 4 },
@@ -150,8 +150,7 @@ export const items: SampleItem[] = [
     name: "Dome 반지",
     category: "ring",
     price: 78000,
-    description:
-      "위로 둥글게 솟은 반지예요. 창가의 빛이 면을 따라 길게 휘어요.",
+    description: "둥근 앞면은 폭 8mm, 손바닥에 닿는 부분은 4mm로 좁아집니다.",
     images: photos("dome-ring"),
     options: sizes,
     facts: silver(["앞쪽 폭", "8mm"], ["뒤쪽 폭", "4mm"]),
@@ -164,7 +163,7 @@ export const items: SampleItem[] = [
     category: "necklace",
     price: 89000,
     description:
-      "길쭉한 고리를 같은 크기로 이었어요. 니트 위에 걸면 고리 모양이 또렷해요.",
+      "길쭉한 고리를 이은 3.5mm 체인입니다. 니트 위에 걸면 고리 모양이 또렷합니다.",
     images: photos("clip-necklace"),
     options: lengths,
     facts: silver(["줄 굵기", "3.5mm"], ["잠금", "랍스터 고리"]),
@@ -176,7 +175,8 @@ export const items: SampleItem[] = [
     name: "Fold 귀걸이",
     category: "earring",
     price: 49000,
-    description: "두꺼운 띠를 한 번 접은 작은 링이에요. 귓불에 바짝 붙어요.",
+    description:
+      "두꺼운 띠를 한 번 접은 지름 13mm 링입니다. 귓불에 가깝게 붙습니다.",
     images: photos("fold-earring"),
     facts: silver(["바깥지름", "13mm"], ["구성", "한 쌍"]),
     wear: { place: "lobe", piece: "fit/fold.webp", width: 3.8 },
@@ -186,7 +186,7 @@ export const items: SampleItem[] = [
     name: "Open 뱅글",
     category: "bracelet",
     price: 88000,
-    description: "앞이 트인 뱅글이에요. 손목 옆으로 밀어 끼워요.",
+    description: "20mm 트인 부분을 손목 옆에 대고 밀어 끼우는 뱅글입니다.",
     images: photos("open-bangle"),
     facts: silver(["봉 굵기", "3.5mm"], ["트인 폭", "20mm"]),
     wear: { place: "wrist", piece: "fit/bangle.webp" },
@@ -197,7 +197,7 @@ export const items: SampleItem[] = [
     category: "necklace",
     price: 58000,
     description:
-      "물에 닳은 조약돌 모양 펜던트를 달았어요. 쇄골 사이에 조용히 놓여요.",
+      "가는 체인에 조약돌 모양 펜던트를 달았습니다. 펜던트 높이는 9mm입니다.",
     images: photos("drop-necklace"),
     options: lengths,
     facts: silver(["펜던트", "높이 9mm"], ["줄 굵기", "1.3mm"]),
@@ -215,7 +215,8 @@ export const items: SampleItem[] = [
     name: "Disc 목걸이",
     category: "necklace",
     price: 64000,
-    description: "결을 살린 타원 판 하나예요. 테두리만 반짝여요.",
+    description:
+      "높이 13mm의 타원 펜던트입니다. 앞면은 결을 살리고 테두리만 광을 냈습니다.",
     images: photos("disc-necklace"),
     options: lengths,
     soldOut: ["50cm"],
@@ -235,7 +236,7 @@ export const items: SampleItem[] = [
     category: "necklace",
     price: 62000,
     description:
-      "2.5mm 볼을 촘촘히 이었어요. 셔츠 깃 안쪽에 두면 볼이 하나씩 빛나요.",
+      "지름 2.5mm 볼을 촘촘히 이은 목걸이입니다. 가는 체인과 겹치면 두 줄의 굵기 차이가 또렷합니다.",
     images: photos("bead-necklace"),
     options: lengths,
     facts: silver(["볼 지름", "2.5mm"], ["잠금", "랍스터 고리"]),
@@ -247,7 +248,8 @@ export const items: SampleItem[] = [
     name: "Clip 팔찌",
     category: "bracelet",
     price: 72000,
-    description: "Clip 목걸이와 같은 고리로 만든 팔찌예요.",
+    description:
+      "Clip 목걸이와 같은 3.5mm 고리로 만든 팔찌입니다. 길이는 16cm와 18cm 두 가지입니다.",
     images: photos("clip-bracelet"),
     options: wrists,
     facts: silver(["줄 굵기", "3.5mm"], ["잠금", "랍스터 고리"]),
@@ -258,7 +260,8 @@ export const items: SampleItem[] = [
     name: "Line 팔찌",
     category: "bracelet",
     price: 35000,
-    description: "시계 옆에 한 줄 더하기 좋은 가는 체인이에요.",
+    description:
+      "시계와 나란히 차기 좋은 1.3mm 체인입니다. 길이는 16cm와 18cm 두 가지입니다.",
     images: photos("line-bracelet"),
     options: wrists,
     facts: silver(["줄 굵기", "1.3mm"], ["잠금", "랍스터 고리"]),
@@ -270,7 +273,7 @@ export const items: SampleItem[] = [
     category: "ring",
     price: 29000,
     description:
-      "1.4mm 선 하나로 만든 반지예요. 두세 개를 나란히 껴도 가벼워요.",
+      "폭 1.4mm의 가는 반지입니다. 같은 손가락에 두세 개를 나란히 끼기 좋습니다.",
     images: photos("thin-ring"),
     options: sizes,
     facts: silver(["폭", "1.4mm"]),
@@ -282,14 +285,14 @@ export const items: SampleItem[] = [
     name: "Twist 반지",
     category: "ring",
     price: 52000,
-    description: "은선 두 가닥을 꼬았어요. 민무늬 반지 옆에서 결이 살아나요.",
+    description: "은선 두 가닥을 꼬아 폭 3mm로 만든 반지입니다.",
     images: photos("twist-ring"),
     options: sizes,
     scenes: [
       {
         image: "look-stack.webp",
         title: "한 손가락에 두 개",
-        text: "Thin 반지를 옆에 붙여 끼면 꼬임이 더 또렷해요.",
+        text: "민무늬 Thin 반지와 나란히 끼면 Twist의 꼬임이 더 뚜렷합니다.",
       },
     ],
     facts: silver(["폭", "3mm"]),
@@ -301,7 +304,7 @@ export const items: SampleItem[] = [
     name: "Flat 반지",
     category: "ring",
     price: 66000,
-    description: "아무것도 새기지 않은 타원 면이에요. 무광으로 결을 냈어요.",
+    description: "폭 10mm의 타원형 앞면에 각인 없이 무광으로 결을 냈습니다.",
     images: photos("flat-ring"),
     options: sizes,
     facts: silver(["앞면", "폭 10mm"]),
@@ -313,7 +316,7 @@ export const items: SampleItem[] = [
     name: "Dot 귀걸이",
     category: "earring",
     price: 28000,
-    description: "6mm 볼 하나예요. 매일 빼지 않고 두기 좋은 크기예요.",
+    description: "지름 6mm의 볼 귀걸이입니다. 한 쌍으로 판매합니다.",
     images: photos("dot-earring"),
     facts: silver(["볼 지름", "6mm"], ["구성", "한 쌍"]),
     wear: { place: "lobe", piece: "fit/dot.webp", width: 6 },
@@ -323,7 +326,8 @@ export const items: SampleItem[] = [
     name: "Cuff 이어커프",
     category: "earring",
     price: 32000,
-    description: "구멍 없이 귓바퀴에 끼워요. 한 개씩 팔아요.",
+    description:
+      "귀를 뚫지 않고 귓바퀴에 끼우는 이어커프입니다. 한 개씩 판매합니다.",
     images: photos("cuff-earring"),
     facts: silver(["바깥지름", "11mm"], ["구성", "한 개"]),
     wear: { place: "rim", piece: "fit/cuff.webp", width: 11 },
@@ -334,7 +338,7 @@ export const items: SampleItem[] = [
     category: "gift",
     price: 3000,
     description:
-      "돌빛 상자는 검은 끈으로 묶고, 주머니에는 부드러운 펠트를 써요. 카드에 적을 말은 주문서의 배송 메모에 남겨 주세요.",
+      "상자는 검은 끈으로 묶고 주머니는 부드러운 펠트로 만듭니다. 두 가지 중 하나를 선택하세요.",
     images: ["gift-box.webp", "gift-pouch.webp", "gift-tie.webp"],
     options: [{ name: "포장", values: ["상자", "주머니"] }],
     swatches: [
@@ -364,32 +368,32 @@ export const banners: {
     image: "banner-1.webp",
     mobileImage: "banner-1-m.webp",
     color: "#dcdbd8",
-    title: "한 줄 위에 한 줄",
-    text: "길이가 다른 두 줄을 겹쳐 보세요.",
+    title: "목걸이 두 줄의 간격",
+    text: "40 · 45 · 50cm 겹쳐 보기 →",
     href: "/layer",
   },
   {
     image: "banner-2.webp",
     mobileImage: "banner-2-m.webp",
     color: "#dcdbd8",
-    title: "귀 옆으로 57mm",
-    text: "곧게 떨어지는 Thread 귀걸이",
+    title: "Thread 귀걸이",
+    text: "전체 길이 57mm · 한 쌍",
     href: "/products/thread-earring",
   },
   {
     image: "banner-3.webp",
     mobileImage: "banner-3-m.webp",
     color: "#dcdbd8",
-    title: "세 손가락, 세 가지 굵기",
-    text: "Dome, Twist, Thin 반지",
+    title: "1.4mm부터 8mm까지",
+    text: "Dome · Twist · Thin 비교하기 →",
     href: "/products?category=ring",
   },
   {
     image: "banner-4.webp",
     mobileImage: "banner-4-m.webp",
     color: "#dcdbd8",
-    title: "소매를 걷으면",
-    text: "Clip 팔찌와 Open 뱅글",
+    title: "체인 팔찌와 뱅글",
+    text: "Clip과 Open 보기 →",
     href: "/products?category=bracelet",
   },
 ];
@@ -407,7 +411,7 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Three lengths",
+    title: "Necklaces & Bracelets",
     image: "look-layer.webp",
     items: [
       "bead-necklace",
@@ -418,7 +422,7 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Stack",
+    title: "Rings & Earrings",
     image: "look-stack.webp",
     items: [
       "thin-ring",
@@ -493,6 +497,3 @@ export const fitting: (Omit<FittingPhoto, "image"> & { image: string })[] = [
     ],
   },
 ];
-
-export const detailNotice =
-  "견본 상품이에요. 사진, 가격, 재고와 함께 은 함량과 도금 표기를 실제 상품에 맞게 확인해 바꿔 주세요.";

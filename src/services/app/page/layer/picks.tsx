@@ -1,4 +1,5 @@
 "use client";
+import { useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { XIcon } from "@comwit/ui/icons";
@@ -19,6 +20,7 @@ export function LayerPicks({
   onSku(productId: string, skuId: string): void;
   onRemove(product: ProductView): void;
 }) {
+  const picks = useRef<HTMLUListElement>(null);
   const router = useRouter();
   const me = useUser((s) => s.me.data);
   const cart = useCart((s) => ({
@@ -29,7 +31,7 @@ export function LayerPicks({
   const total = layers.reduce((sum, { sku }) => sum + sku.price, 0);
   return (
     <>
-      <ul className="shop-layer-picks">
+      <ul ref={picks} className="shop-layer-picks" aria-label="선택 상품 전체">
         {layers.map(({ product, sku }) => (
           <li key={product.id}>
             <Link href={`/products/${product.id}`}>{product.name}</Link>
@@ -57,7 +59,6 @@ export function LayerPicks({
             <Button
               variant="plain"
               size="none"
-
               className="shop-layer-remove"
               aria-label={`${product.name} 빼기`}
               onClick={() => onRemove(product)}
@@ -71,18 +72,37 @@ export function LayerPicks({
       <div className="shop-buy-bar" data-inline="">
         <span>
           <b>{formatMoney(total)}</b>
-          <small>{layers.length}개</small>
+          <small>
+            {layers.length ? (
+              <Button
+                variant="plain"
+                size="none"
+                className="underline underline-offset-4"
+                onClick={() =>
+                  picks.current?.scrollIntoView({ block: "start" })
+                }
+              >
+                선택 상품 {layers.length}개 보기
+              </Button>
+            ) : (
+              "선택 상품 없음"
+            )}
+          </small>
         </span>
         {me ? (
           <Button
             size="lg"
-            disabled={!layers.length || cart.busy}
+            disabled={
+              !layers.length ||
+              cart.busy ||
+              layers.some(({ sku }) => !sku.active || sku.available < 1)
+            }
             onClick={async () => {
               if (await cart.actions.addAll(layers.map(({ sku }) => sku.id)))
                 router.push("/cart");
             }}
           >
-            조합 담기
+            선택 상품 모두 담기
           </Button>
         ) : (
           <Button asChild size="lg">

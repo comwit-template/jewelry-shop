@@ -14,7 +14,6 @@ import type { StorefrontAPI } from "@/services/app/api/storefront";
 import {
   banners,
   categories as groups,
-  detailNotice,
   fitting,
   items,
   pictureSizes,
@@ -94,7 +93,10 @@ const products: ProductView[] = items.map((item) => {
             },
           }
         : {}),
-      notice: detailNotice,
+      notice:
+        wear?.place === "neck"
+          ? "목 둘레와 체형에 따라 목걸이가 닿는 위치는 조금씩 다릅니다."
+          : "",
     },
     skus,
     priceLabel: formatPriceRange(skus.map((sku) => sku.price)),

@@ -171,7 +171,7 @@ function LayerBuilder({ searchParams }: Props) {
         )}
       </div>
       <div className="shop-layer-side">
-        <div className="shop-layer-parts" role="group" aria-label="걸칠 자리">
+        <div className="shop-layer-parts" role="group" aria-label="착용 부위">
           {parts.map((id: FittingPart) => (
             <Button
               variant="plain"

@@ -642,6 +642,9 @@
   margin-top: -10%;
 }
 .shop-wear > .shop-wear-lengths {
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
   justify-content: center;
   padding: 12px 0 0;
 }
@@ -702,6 +705,9 @@
 
 /* Give sticky actions a full-height parent even on a short product.
    The action row owns the bottom inset and reserves its own space in flow. */
+.shop-product-screen [data-slot="app-bar"] {
+  background: var(--background);
+}
 .shop-product-screen:has(.shop-buy-bar) {
   padding-bottom: 0;
 }
@@ -855,6 +861,8 @@
   font-variant-numeric: tabular-nums;
 }
 .shop-layer-picks {
+  scroll-margin-top: 64px;
+  margin-top: auto;
   display: grid;
 }
 .shop-layer-picks li {
@@ -879,7 +887,7 @@
   width: 14px;
 }
 .shop-buy-bar[data-inline] {
-  margin-top: auto;
+  margin-top: 0;
   padding-inline: 0;
 }
 
@@ -1153,6 +1161,11 @@
     gap: 22px;
     padding: 6px var(--gutter);
     font-size: 14px;
+  }
+  .shop-home .shop-categories > div {
+    flex: 1;
+    justify-content: space-between;
+    gap: 12px;
   }
   .shop-categories a {
     padding-block: 10px;

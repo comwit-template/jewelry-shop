@@ -12,7 +12,7 @@ export function ProductNotFound() {
     <main className="mx-auto flex w-full max-w-5xl flex-col items-start gap-3 px-6 py-16">
       <h1 className="text-display-sm text-balance">상품을 찾을 수 없습니다</h1>
       <p className="text-body text-soft-foreground">
-        판매가 끝났거나 주소가 바뀐 상품이에요.
+        상품 주소를 확인하거나 목록에서 다시 찾아보세요.
       </p>
       <Button asChild className="mt-2">
         <Link href="/products">상품 목록으로</Link>

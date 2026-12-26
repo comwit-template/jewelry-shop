@@ -5,7 +5,7 @@ import GiftPage from "@/services/app/page/gift";
 
 export const metadata = buildMetadata({
   title: storefrontText.pages.gift,
-  description: "상자와 주머니 가운데 하나를 골라 주문과 함께 담아 보세요.",
+  description: "상자와 주머니 중 원하는 포장을 골라 장바구니에 추가하세요.",
   path: "/gift",
 });
 

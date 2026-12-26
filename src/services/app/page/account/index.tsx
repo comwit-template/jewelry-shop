@@ -16,14 +16,13 @@ export default function Account() {
         <h1 className="shop-page-title">내 계정</h1>
         {user.me ? (
           <div className="space-y-6">
-            <p>{user.me.name}</p>
+            {!sampleShop && <p>{user.me.name}</p>}
             <Button asChild>
               <Link href="/account/orders">주문 내역</Link>
             </Button>
             {sampleShop ? (
               <p className="text-body-sm text-soft-foreground">
-                견본 상점이라 로그인 없이 볼 수 있어요. 주문은 이 브라우저에만
-                남아요.
+                이 브라우저에 저장한 최근 견본 주문 10건까지 확인할 수 있습니다.
               </p>
             ) : (
               <Button

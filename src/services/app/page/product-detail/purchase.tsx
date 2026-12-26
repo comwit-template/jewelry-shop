@@ -85,14 +85,14 @@ export function Purchase({
   }
   const notice = added && (
     <p role="status" className="shop-added">
-      장바구니에 담았어요. <Link href="/cart">장바구니 보기</Link>
+      장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link>
     </p>
   );
   const options = (
     <div className="shop-options">
       {axes.map(([name, values]) => (
         <fieldset key={name} disabled={cart.busy}>
-          <legend>{name}</legend>
+          <legend>{name === "길이" ? "구매할 길이" : name}</legend>
           <div
             className={
               values.every((value) => photoOf(product, value))
@@ -151,14 +151,14 @@ export function Purchase({
             disabled={blocked}
             onClick={() => void submit(false)}
           >
-            장바구니
+            장바구니 담기
           </Button>
           <Button
             size="lg"
             disabled={blocked}
             onClick={() => void submit(true)}
           >
-            구매하기
+            담고 장바구니로
           </Button>
         </div>
       )}
@@ -171,7 +171,7 @@ export function Purchase({
       <div className="shop-buy-bar">
         <span>{product.priceLabel}</span>
         <Button size="lg" disabled={!canBuy} onClick={() => setOpen(true)}>
-          {!canBuy ? "품절" : axes.length ? "옵션 선택" : "담기"}
+          {!canBuy ? "품절" : axes.length ? "옵션 선택" : "수량 선택"}
         </Button>
       </div>
       <BottomSheet open={open} onOpenChange={setOpen}>

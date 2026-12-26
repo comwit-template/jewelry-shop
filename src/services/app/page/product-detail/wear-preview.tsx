@@ -48,21 +48,33 @@ export function WearPreview({
         />
       </div>
       {lengths.length > 1 && (
-        <div className="shop-wear-lengths" role="group" aria-label="길이 보기">
-          {lengths.map((item) => (
-            <Button
-              variant="plain"
-              size="none"
-              key={item.id}
-
-              aria-pressed={item.id === shown.id}
-              onClick={() => setOwn({ after: sku?.id, id: item.id })}
-            >
-              {lengthOfSku(item)}
-              <small>cm</small>
-            </Button>
-          ))}
-        </div>
+        <>
+          <div
+            className="shop-wear-lengths"
+            role="group"
+            aria-label="길이 미리보기"
+          >
+            <span>길이 미리보기</span>
+            {lengths.map((item) => (
+              <Button
+                variant="plain"
+                size="none"
+                key={item.id}
+                aria-pressed={item.id === shown.id}
+                onClick={() => setOwn({ after: sku?.id, id: item.id })}
+              >
+                {lengthOfSku(item)}
+                <small>cm</small>
+              </Button>
+            ))}
+          </div>
+          <p className="text-center text-body-sm" aria-live="polite">
+            구매할 길이 ·{" "}
+            {sku && lengthOfSku(sku)
+              ? `${lengthOfSku(sku)}cm`
+              : "옵션에서 선택"}
+          </p>
+        </>
       )}
     </section>
   );

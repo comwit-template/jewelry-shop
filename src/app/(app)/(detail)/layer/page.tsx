@@ -6,7 +6,7 @@ import LayerPage from "@/services/app/page/layer";
 export const metadata = buildMetadata({
   title: storefrontText.pages.layer,
   description:
-    "목, 손, 귀 사진에 목걸이와 반지, 귀걸이를 얹어 길이와 굵기를 맞춰 보세요.",
+    "착용 사진에서 목걸이 길이와 반지, 팔찌, 귀걸이 조합을 비교하고 선택한 상품을 한 번에 담으세요.",
   path: "/layer",
 });
 

@@ -15,37 +15,36 @@ export function HomeContent({ newArrivals }: { newArrivals: ReactNode }) {
   const home = useCatalog((s) => s.home.suspend()).data;
   const { isMobile } = useMobile();
   if (!home) return null;
+  const categories = home.categories.length > 0 && (
+    <nav aria-label="상품 카테고리" className="shop-categories">
+      <div>
+        {home.categories
+          .filter(({ id }) => id !== home.wrap?.categoryId)
+          .map((category) => (
+            <Link key={category.id} href={`/products?category=${category.id}`}>
+              {category.name}
+            </Link>
+          ))}
+        {home.fitting?.length > 0 && <Link href="/layer">겹쳐 보기</Link>}
+        {home.wrap && <Link href="/gift">선물 포장</Link>}
+      </div>
+      {!isMobile && (
+        <div>
+          <AccountLinks />
+        </div>
+      )}
+    </nav>
+  );
   return (
     <main
       className="shop-home"
       data-split={home.banners.length > 0 || undefined}
     >
+      {isMobile && categories}
       {home.banners.length > 0 && <BannerRail banners={home.banners} />}
       <div className="shop-home-flow">
         <HomeHeader name={home.name} />
-        {home.categories.length > 0 && (
-          <nav aria-label="상품 카테고리" className="shop-categories">
-            <div>
-              {home.categories
-                .filter(({ id }) => id !== home.wrap?.categoryId)
-                .map((category) => (
-                  <Link
-                    key={category.id}
-                    href={`/products?category=${category.id}`}
-                  >
-                    {category.name}
-                  </Link>
-                ))}
-              {home.fitting?.length > 0 && <Link href="/layer">겹쳐 보기</Link>}
-              {home.wrap && <Link href="/gift">선물 포장</Link>}
-            </div>
-            {!isMobile && (
-              <div>
-                <AccountLinks />
-              </div>
-            )}
-          </nav>
-        )}
+        {!isMobile && categories}
         {home.collections.map((collection, index) => (
           <Fragment key={collection.title + index}>
             <section
